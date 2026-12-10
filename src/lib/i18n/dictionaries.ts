@@ -573,6 +573,9 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
 
     // ---- ADMIN PROJECTS ----
     'admin.proj.eyebrow': 'Installation work',
+        'admin.categories.eyebrow': 'Catalog',
+    'admin.categories.title': 'Product categories',
+    'admin.categories.intro': 'Define the series customers browse. Only published series appear on the public catalog.',
     'admin.proj.title': 'Projects',
     'admin.proj.intro': 'Enter confirmed project information. Empty optional fields are omitted publicly.',
     'admin.proj.form.title': 'Project title',
@@ -1738,6 +1741,9 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
 
     // ---- ADMIN PROJECTS ----
     'admin.proj.eyebrow': '安装工程',
+        'admin.categories.eyebrow': '产品目录',
+    'admin.categories.title': '产品分类',
+    'admin.categories.intro': '定义客户浏览的产品系列。只有已发布的系列会显示在公开目录中。',
     'admin.proj.title': '项目',
     'admin.proj.intro': '输入已确认的项目信息。空的选填字段不会公开显示。',
     'admin.proj.form.title': '项目标题',
@@ -2708,6 +2714,9 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
 
     // ---- ADMIN SERVICE CENTRES ----
     'admin.sc.eyebrow': 'Lura Chain Store',
+        'admin.categories.eyebrow': 'Catalogue',
+    'admin.categories.title': 'Catégories de produits',
+    'admin.categories.intro': 'Définissez les séries que les clients parcourent. Seules les séries publiées apparaissent dans le catalogue public.',
     'admin.sc.title': 'Centres de service',
     'admin.sc.intro': 'Emplacements qui apparaissent sur la page publique des centres de service. Seuls les emplacements publiés sont visibles par les visiteurs.',
     'admin.sc.form.name': 'Nom de l\u2019emplacement',
