@@ -42,12 +42,14 @@ export default async function ProductsPage() {
           <p>Product series will appear here once added.</p>
         </div>
       ) : (
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(3, 1fr)', 
-          gap: '1.5rem',
-          marginTop: '2rem'
-        }}>
+        <div 
+          className="product-bento-grid"
+          style={{ 
+            display: 'grid', 
+            gap: '1.5rem',
+            marginTop: '2rem'
+          }}
+        >
           {categories.map((category, index) => {
             const isFeatured = index === 0;
             
@@ -55,30 +57,30 @@ export default async function ProductsPage() {
               <Link 
                 key={category.id} 
                 href={`/products/${category.slug}`}
+                className={`bento-card ${isFeatured ? 'is-featured' : ''}`}
                 style={{
                   display: 'flex',
                   flexDirection: isFeatured ? 'row' : 'column',
-                  gridColumn: isFeatured ? 'span 2' : 'span 1',
                   backgroundColor: '#FFFFFF',
                   border: '1px solid #E4E7EC',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   textDecoration: 'none',
                   color: 'inherit',
-                  minHeight: isFeatured ? '400px' : '320px',
                   transition: 'transform 0.2s ease, box-shadow 0.2s ease',
                 }}
               >
-                {/* Image Container */}
-                <div style={{ 
-                  flex: isFeatured ? '1.2' : '1',
-                  backgroundColor: '#F0F4F8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: isFeatured ? '3rem' : '2rem',
-                  position: 'relative'
-                }}>
+                <div 
+                  className="bento-image-container"
+                  style={{ 
+                    backgroundColor: '#F0F4F8',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: isFeatured ? '3rem' : '2rem',
+                    position: 'relative'
+                  }}
+                >
                   {category.coverUrl ? (
                     <img 
                       src={category.coverUrl} 
@@ -95,15 +97,16 @@ export default async function ProductsPage() {
                   )}
                 </div>
                 
-                {/* Text Container */}
-                <div style={{ 
-                  flex: '1',
-                  padding: isFeatured ? '3rem' : '2rem',
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'center',
-                  gap: '0.5rem'
-                }}>
+                <div 
+                  className="bento-text-container"
+                  style={{ 
+                    padding: isFeatured ? '3rem' : '2rem',
+                    display: 'flex', 
+                    flexDirection: 'column', 
+                    justifyContent: 'center',
+                    gap: '0.5rem'
+                  }}
+                >
                   <p style={{ margin: 0, fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#F58220' }}>
                     {category._count.products} Models
                   </p>

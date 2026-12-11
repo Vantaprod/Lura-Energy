@@ -10821,3 +10821,32 @@ select option:hover {
 .impact-section::after {
   display: none !important;
 }
+
+/* --- PRODUCTS BENTO GRID (Responsive) --- */
+.product-bento-grid {
+  grid-template-columns: 1fr;
+}
+
+.bento-image-container {
+  height: 240px;
+}
+
+@media (min-width: 900px) {
+  .product-bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bento-card.is-featured {
+    grid-column: span 2;
+    min-height: 400px;
+  }
+  .bento-card:not(.is-featured) {
+    min-height: 320px;
+  }
+  .bento-card.is-featured .bento-image-container {
+    flex: 1.2;
+    height: auto;
+  }
+  .bento-card.is-featured .bento-text-container {
+    flex: 1;
+  }
+}
