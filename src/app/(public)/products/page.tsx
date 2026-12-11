@@ -1,39 +1,32 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db/prisma';
-import { Reveal } from '@/components/ui/reveal';
+import { getServerT } from '@/lib/i18n/server';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function ProductsPage() {
-  // Fetch categories and count the products in each
+  const { t } = await getServerT();
+
   const categories = await prisma.productCategory.findMany({
     where: { published: true },
-    orderBy: { sortOrder: 'asc' },
     include: {
       _count: {
-        select: { products: true }
+        select: { products: { where: { published: true } } }
       }
-    }
+    },
+    orderBy: { sortOrder: 'asc' }
   });
 
-  if (categories.length === 0) {
-    return (
-      <main className="section">
-        <div className="empty-panel">
-          <strong>No categories found</strong>
-          <p>Product categories will appear here once added.</p>
-        </div>
-      </main>
-    );
-  }
-
-  // Split into the first category (Hero) and the rest (Tiles)
-  const heroCategory = categories[0];
-  const otherCategories = categories.slice(1);
+  // Sort to ensure Inverter Series is first for the large Bento card
+  categories.sort((a, b) => {
+    if (a.slug === 'inverter-series') return -1;
+    if (b.slug === 'inverter-series') return 1;
+    return 0;
+  });
 
   return (
     <main className="section">
-      <div className="section-heading">
+      <div className="section-heading" style={{ marginBottom: '3rem' }}>
         <div>
           <p className="eyebrow">Products</p>
           <h1 className="display-2">The Lura product line</h1>
@@ -43,63 +36,92 @@ export default async function ProductsPage() {
         </p>
       </div>
 
-      {/* 1. HERO CATEGORY (First item) */}
-      <Reveal>
-        <Link href={`/products/${heroCategory.slug}`} className="series-hero">
-          <div className="series-hero__media">
-            {heroCategory.coverUrl ? (
-              <img
-                src={heroCategory.coverUrl}
-                alt={heroCategory.coverAlt || heroCategory.name}
-                loading="eager"
-              />
-            ) : (
-              <div style={{ width: '100%', height: '100%', background: '#0A1550' }} />
-            )}
-          </div>
-          <div className="series-hero__body">
-            <p className="series-hero__eyebrow">
-              {heroCategory._count.products} MODELS
-            </p>
-            <h2 className="series-hero__title">{heroCategory.name}</h2>
-            {heroCategory.summary && (
-              <p className="series-hero__summary">{heroCategory.summary}</p>
-            )}
-            <span className="series-hero__cta">View models →</span>
-          </div>
-        </Link>
-      </Reveal>
-
-      {/* 2. OTHER CATEGORIES (Grid) */}
-      {otherCategories.length > 0 && (
-        <div className="series-tiles" style={{ marginTop: '2rem' }}>
-          {otherCategories.map((cat, index) => (
-            <Reveal key={cat.id} delay={index * 0.1}>
-              <Link href={`/products/${cat.slug}`} className="series-tile">
-                <div className="series-tile__media">
-                  {cat.coverUrl ? (
-                    <img
-                      src={cat.coverUrl}
-                      alt={cat.coverAlt || cat.name}
-                      loading="lazy"
+      {categories.length === 0 ? (
+        <div className="empty-panel">
+          <strong>No products found</strong>
+          <p>Product series will appear here once added.</p>
+        </div>
+      ) : (
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(3, 1fr)', 
+          gap: '1.5rem',
+          marginTop: '2rem'
+        }}>
+          {categories.map((category, index) => {
+            const isFeatured = index === 0;
+            
+            return (
+              <Link 
+                key={category.id} 
+                href={`/products/${category.slug}`}
+                style={{
+                  display: 'flex',
+                  flexDirection: isFeatured ? 'row' : 'column',
+                  gridColumn: isFeatured ? 'span 2' : 'span 1',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #E4E7EC',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  minHeight: isFeatured ? '400px' : '320px',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                }}
+              >
+                {/* Image Container */}
+                <div style={{ 
+                  flex: isFeatured ? '1.2' : '1',
+                  backgroundColor: '#F0F4F8',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: isFeatured ? '3rem' : '2rem',
+                  position: 'relative'
+                }}>
+                  {category.coverUrl ? (
+                    <img 
+                      src={category.coverUrl} 
+                      alt={category.name} 
+                      style={{ 
+                        width: '100%', 
+                        height: '100%', 
+                        objectFit: 'contain',
+                        maxHeight: isFeatured ? '350px' : '200px'
+                      }} 
                     />
                   ) : (
-                    <div style={{ width: '100%', height: '100%', background: '#0A1550' }} />
+                    <span style={{ color: '#939AA5', fontSize: '14px' }}>No image available</span>
                   )}
                 </div>
-                <div className="series-tile__body">
-                  <p className="series-tile__eyebrow">
-                    {cat._count.products} MODELS
+                
+                {/* Text Container */}
+                <div style={{ 
+                  flex: '1',
+                  padding: isFeatured ? '3rem' : '2rem',
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  justifyContent: 'center',
+                  gap: '0.5rem'
+                }}>
+                  <p style={{ margin: 0, fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#F58220' }}>
+                    {category._count.products} Models
                   </p>
-                  <h3 className="series-tile__title">{cat.name}</h3>
-                  {cat.summary && (
-                    <p className="series-tile__summary">{cat.summary}</p>
+                  <h3 style={{ margin: 0, fontSize: isFeatured ? '2.2rem' : '1.5rem', fontWeight: 800, color: '#0A1550' }}>
+                    {category.name}
+                  </h3>
+                  {category.summary && (
+                    <p style={{ margin: '0.5rem 0 0', fontSize: '15px', lineHeight: 1.6, color: '#2B3441' }}>
+                      {category.summary}
+                    </p>
                   )}
-                  <span className="series-tile__cta">View series →</span>
+                  <p style={{ margin: '1rem 0 0', fontSize: '14px', fontWeight: 700, color: '#1428A0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    View models →
+                  </p>
                 </div>
               </Link>
-            </Reveal>
-          ))}
+            );
+          })}
         </div>
       )}
     </main>
