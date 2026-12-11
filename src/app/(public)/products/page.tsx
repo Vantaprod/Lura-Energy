@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/db/prisma';
 import { getServerT } from '@/lib/i18n/server';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function ProductsPage() {
   const { t } = await getServerT();
