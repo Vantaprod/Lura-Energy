@@ -23,9 +23,8 @@ export default async function ProductDetailPage({
 
   if (!product) notFound();
 
-  const heroImage = product.media?.find((m) => m.kind === 'IMAGE')?.url || product.heroImageUrl;
+  const heroImage = product.heroImageUrl || product.media?.find((m) => m.kind === 'IMAGE')?.url;
 
-  // Group specifications by their 'group' field if it exists
   const groupedSpecs = product.specifications.reduce((acc, spec) => {
     const group = spec.group || 'General';
     if (!acc[group]) acc[group] = [];
@@ -74,33 +73,121 @@ export default async function ProductDetailPage({
 
           {product.datasheetUrl && (
             <div style={{ marginTop: '1.5rem' }}>
-              <a href={product.datasheetUrl} target="_blank" rel="noreferrer" className="pdp-datasheet__btn">
-                Download Datasheet
+              <a
+                href={product.datasheetUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pdp-datasheet__btn"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Download Datasheet (PDF)
               </a>
             </div>
           )}
         </div>
       </section>
 
-      {/* SPECIFICATIONS */}
+      {/* SPECIFICATIONS - Masonry Grid Layout */}
       {product.specifications.length > 0 && (
         <section className="pdp-specs">
-          <h3 className="pdp-specs__title">Specifications</h3>
-          {Object.entries(groupedSpecs).map(([group, specs]) => (
-            <div key={group} style={{ marginBottom: '2rem' }}>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>{group}</h4>
-              <table className="pdp-specs__table">
-                <tbody>
-                  {specs.map((spec) => (
-                    <tr key={spec.id}>
-                      <th>{spec.label}</th>
-                      <td>{spec.value} {spec.unit}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '2rem' }}>Technical Specifications</h3>
+          
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
+            gap: '2rem',
+            alignItems: 'start' 
+          }}>
+            {Object.entries(groupedSpecs).map(([group, specs]) => (
+              <div key={group} style={{ 
+                backgroundColor: '#ffffff', 
+                borderRadius: '8px', 
+                border: '1px solid #E2E8F0',
+                overflow: 'hidden'
+              }}>
+                {group !== 'General' && (
+                  <div style={{ 
+                    backgroundColor: '#F8FAFC', 
+                    padding: '16px', 
+                    borderBottom: '1px solid #E2E8F0' 
+                  }}>
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--ink)', margin: 0 }}>
+                      {group}
+                    </h4>
+                  </div>
+                )}
+                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <tbody>
+                    {specs.map((spec, index) => (
+                      <tr key={spec.id} style={{ 
+                        borderBottom: index < specs.length - 1 ? '1px solid #E2E8F0' : 'none' 
+                      }}>
+                        <th style={{ 
+                          textAlign: 'left', 
+                          padding: '12px 16px', 
+                          width: '45%', 
+                          color: '#64748B', 
+                          fontWeight: 500, 
+                          fontSize: '0.9rem',
+                          verticalAlign: 'middle' 
+                        }}>
+                          {spec.label}
+                        </th>
+                        <td style={{ 
+                          padding: '12px 16px', 
+                          color: 'var(--ink)', 
+                          fontSize: '0.95rem',
+                          verticalAlign: 'middle' 
+                        }}>
+                          {spec.value} {spec.unit}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FEATURE BANNERS - Now after specs, with visible alt text */}
+      {Array.isArray(product.featureBanners) && product.featureBanners.length > 0 && (
+        <section className="pdp-banners" style={{ marginTop: '4rem', marginBottom: '4rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          {(product.featureBanners as { url: string; alt: string }[]).map((banner, i) => (
+            <figure key={i} style={{ margin: 0, textAlign: 'center' }}>
+              <img
+                src={banner.url}
+                alt={banner.alt || product.name}
+                style={{ width: '100%', borderRadius: '8px', objectFit: 'cover', border: '1px solid #E2E8F0' }}
+                loading="lazy"
+              />
+              {banner.alt && (
+                <figcaption style={{ marginTop: '0.75rem', fontSize: '0.95rem', color: '#64748B', fontStyle: 'italic' }}>
+                  {banner.alt}
+                </figcaption>
+              )}
+            </figure>
           ))}
+        </section>
+      )}
+
+      {/* NOTICE */}
+      {product.notice && (
+        <section className="pdp-notice" style={{ padding: '1.5rem', backgroundColor: '#FFF9F0', borderLeft: '4px solid #F58220', borderRadius: '4px', margin: '2rem 0' }}>
+          <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0A1550', marginTop: 0, marginBottom: '0.5rem' }}>
+            Important Information
+          </h4>
+          <p style={{ margin: 0, whiteSpace: 'pre-wrap', color: '#333' }}>
+            {product.notice}
+          </p>
         </section>
       )}
 

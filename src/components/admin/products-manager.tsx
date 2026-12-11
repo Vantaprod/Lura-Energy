@@ -100,9 +100,11 @@ export function ProductsManager() {
   const [featureBanners, setFeatureBanners] = useState<FeatureBanner[]>([]);
   const [translations, setTranslations] = useState<Record<string, Record<string, unknown>>>({});
   const [bannerUploading, setBannerUploading] = useState(false);
+  const [datasheetUploading, setDatasheetUploading] = useState(false);
   const [createCategoryId, setCreateCategoryId] = useState('');
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const bannerFileRef = useRef<HTMLInputElement>(null);
+  const datasheetFileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
@@ -151,8 +153,6 @@ export function ProductsManager() {
     };
   }, [load, query]);
 
-  // Highlight and scroll to the single matching row when the search
-  // narrows to one result. Auto-clears after a few seconds.
   useEffect(() => {
     if (!query.trim() || items.length !== 1) {
       setHighlightId(null);
@@ -191,7 +191,7 @@ export function ProductsManager() {
     setTranslations({});
   }
 
-  async function uploadImage(file: File, subfolder: string): Promise<string | null> {
+  async function uploadFile(file: File, subfolder: string): Promise<string | null> {
     const form = new FormData();
     form.append('file', file);
     form.append('subfolder', subfolder);
@@ -209,13 +209,22 @@ export function ProductsManager() {
     }
   }
 
-
   async function uploadBanner(file: File) {
     setBannerUploading(true);
-    const url = await uploadImage(file, 'products-banners');
+    const url = await uploadFile(file, 'products-banners');
     if (url) setFeatureBanners((b) => [...b, { url, alt: '' }]);
     setBannerUploading(false);
     if (bannerFileRef.current) bannerFileRef.current.value = '';
+  }
+
+  async function uploadDatasheet(file: File) {
+    setDatasheetUploading(true);
+    const url = await uploadFile(file, 'products-datasheets');
+    if (url && values) {
+      setValues({ ...values, datasheetUrl: url });
+    }
+    setDatasheetUploading(false);
+    if (datasheetFileRef.current) datasheetFileRef.current.value = '';
   }
 
   function removeBanner(i: number) {
@@ -697,11 +706,65 @@ export function ProductsManager() {
           {editField('warranty', t('admin.prod.edit.warranty'))}
           {editField('description', t('admin.prod.form.description'), true)}
           {editField('keyFeatures', t('admin.prod.form.keyFeatures'), true)}
-          {editField('datasheetUrl', t('admin.prod.form.datasheetUrl'))}
+
+          <div className="field field-wide">
+            <label htmlFor="edit-datasheetUrl">{t('admin.prod.form.datasheetUrl')}</label>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <input
+                id="edit-datasheetUrl"
+                value={values.datasheetUrl}
+                maxLength={500}
+                onChange={(event) =>
+                  setValues({ ...values, datasheetUrl: event.target.value })
+                }
+                style={{ flex: '1' }}
+                placeholder="https://..."
+              />
+              {values.datasheetUrl && (
+                <a
+                  href={values.datasheetUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="admin-action"
+                  style={{ padding: '0 1rem', height: '42px', display: 'flex', alignItems: 'center' }}
+                >
+                  View PDF
+                </a>
+              )}
+              <button
+                type="button"
+                className="button"
+                disabled={datasheetUploading}
+                onClick={() => datasheetFileRef.current?.click()}
+                style={{ padding: '0 1rem', whiteSpace: 'nowrap' }}
+              >
+                {datasheetUploading
+                  ? t('admin.prod.form.datasheetUploading')
+                  : t('admin.prod.form.datasheetUpload')}
+              </button>
+              <input
+                ref={datasheetFileRef}
+                type="file"
+                accept="application/pdf"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void uploadDatasheet(f);
+                }}
+              />
+            </div>
+          </div>
 
           <div className="field-wide">
             <label>{t('admin.prod.form.images')}</label>
             <MediaDropzone productId={editing.id} initial={editing.media ?? []} />
+          </div>
+
+          <div className="field-wide">
+            <ProductSpecifications
+              productId={editing.id}
+              initial={editing.specifications}
+            />
           </div>
 
           <div className="field-wide">
@@ -808,13 +871,8 @@ export function ProductsManager() {
 
           {editField('seoTitle', t('admin.prod.edit.seoTitle'))}
           {editField('seoDescription', t('admin.prod.edit.seoDescription'))}
+          
           <div className="field-wide">
-            <button className="button">{t('admin.prod.edit.save')}</button>{' '}
-            <button type="button" className="admin-action" onClick={closeEdit}>
-              {t('admin.actions.cancel')}
-            </button>
-          </div>
-                  <div className="field-wide">
             <TranslationsEditor
               value={translations}
               onChange={setTranslations}
@@ -828,7 +886,14 @@ export function ProductsManager() {
               ]}
             />
           </div>
-</form>
+
+          <div className="field-wide">
+            <button className="button">{t('admin.prod.edit.save')}</button>{' '}
+            <button type="button" className="admin-action" onClick={closeEdit}>
+              {t('admin.actions.cancel')}
+            </button>
+          </div>
+        </form>
       )}
     </>
   );

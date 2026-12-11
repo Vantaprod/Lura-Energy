@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import { useTranslation } from '@/lib/i18n/context';
-import { SpecGroupCombobox } from '@/components/admin/spec-group-combobox';
 
 type TranslationBlock = Record<string, unknown>;
 type Translations = Record<string, TranslationBlock>;
@@ -32,6 +31,8 @@ const LANGS: { code: 'zh' | 'fr'; label: string }[] = [
   { code: 'fr', label: 'Français' },
 ];
 
+const SUGGESTED_GROUPS = ['Battery', 'Inverter', 'Solar', 'Performance', 'VEB256', 'VEB320', 'VEB384'];
+
 export function ProductSpecifications({
   productId,
   initial,
@@ -42,14 +43,14 @@ export function ProductSpecifications({
   const { t } = useTranslation();
   const [items, setItems] = useState(initial);
   const [error, setError] = useState('');
-  const [groupValue, setGroupValue] = useState('');
+  
+  // State for the "Add New" form
+  const [newDraft, setNewDraft] = useState({ group: '', label: '', value: '', unit: '' });
+  const [adding, setAdding] = useState(false);
+
+  // State for Editing an existing spec
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [draft, setDraft] = useState<EditDraft>({
-    group: '',
-    label: '',
-    value: '',
-    unit: '',
-  });
+  const [draft, setDraft] = useState<EditDraft>({ group: '', label: '', value: '', unit: '' });
   const [saving, setSaving] = useState(false);
 
   // Translations sub-editor state
@@ -58,21 +59,35 @@ export function ProductSpecifications({
   const [trDraft, setTrDraft] = useState<TrDraft>({ zh: '', fr: '' });
   const [trSaving, setTrSaving] = useState(false);
 
-  async function add(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formElement = event.currentTarget;
-    const body = Object.fromEntries(new FormData(formElement).entries());
-    const response = await fetch(`/api/admin/products/${productId}/specifications`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (response.ok) {
-      setItems([...items, await response.json()]);
-      formElement.reset();
-      setGroupValue('');
-      setError('');
-    } else setError((await response.json()).error ?? t('admin.specs.error.add'));
+  async function add() {
+    if (!newDraft.label.trim() || !newDraft.value.trim()) return;
+    setAdding(true);
+    setError('');
+    
+    const payload = {
+      group: newDraft.group.trim() || null,
+      label: newDraft.label.trim(),
+      value: newDraft.value.trim(),
+      unit: newDraft.unit.trim() || null,
+    };
+
+    try {
+      const response = await fetch(`/api/admin/products/${productId}/specifications`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (response.ok) {
+        setItems([...items, await response.json()]);
+        setNewDraft({ group: '', label: '', value: '', unit: '' });
+      } else {
+        setError((await response.json()).error ?? t('admin.specs.error.add'));
+      }
+    } catch {
+      setError(t('admin.specs.error.add'));
+    } finally {
+      setAdding(false);
+    }
   }
 
   function startEdit(item: Specification) {
@@ -157,7 +172,6 @@ export function ProductSpecifications({
     setTrSaving(true);
     setError('');
     try {
-      // Build the translations JSON — only include languages with a value.
       const next: Translations = {};
       const zhLabel = trDraft.zh.trim();
       const frLabel = trDraft.fr.trim();
@@ -190,7 +204,6 @@ export function ProductSpecifications({
     }
   }
 
-  // Group items for display
   const grouped = new Map<string, Specification[]>();
   const ungrouped: Specification[] = [];
   for (const item of items) {
@@ -224,10 +237,12 @@ export function ProductSpecifications({
             <div className="spec-row__edit-grid">
               <div className="spec-row__edit-field">
                 <label>{t('admin.specs.field.group')}</label>
-                <SpecGroupCombobox
+                <input
+                  type="text"
                   value={draft.group}
-                  onChange={(v) => setDraft({ ...draft, group: v })}
+                  onChange={(e) => setDraft({ ...draft, group: e.target.value })}
                   placeholder="—"
+                  maxLength={40}
                 />
               </div>
               <div className="spec-row__edit-field">
@@ -406,30 +421,61 @@ export function ProductSpecifications({
         </div>
       )}
 
-      <form onSubmit={add} className="spec-form">
+      {/* CHANGED: Using div instead of form to prevent nested form bugs */}
+      <div className="spec-form">
         <label>
           {t('admin.specs.field.group')}
-          <SpecGroupCombobox
-            name="group"
-            value={groupValue}
-            onChange={setGroupValue}
+          <input
+            type="text"
+            list="spec-group-suggestions"
+            value={newDraft.group}
+            onChange={(e) => setNewDraft({ ...newDraft, group: e.target.value })}
             placeholder={t('admin.specs.field.groupPlaceholder')}
+            maxLength={40}
           />
+          <datalist id="spec-group-suggestions">
+            {SUGGESTED_GROUPS.map((g) => (
+              <option key={g} value={g} />
+            ))}
+          </datalist>
         </label>
         <label>
           {t('admin.specs.field.label')}
-          <input name="label" required maxLength={120} />
+          <input
+            type="text"
+            value={newDraft.label}
+            onChange={(e) => setNewDraft({ ...newDraft, label: e.target.value })}
+            maxLength={120}
+          />
         </label>
         <label>
           {t('admin.specs.field.value')}
-          <input name="value" required maxLength={200} />
+          <input
+            type="text"
+            value={newDraft.value}
+            onChange={(e) => setNewDraft({ ...newDraft, value: e.target.value })}
+            maxLength={200}
+          />
         </label>
         <label>
           {t('admin.specs.field.unit')}
-          <input name="unit" maxLength={40} />
+          <input
+            type="text"
+            value={newDraft.unit}
+            onChange={(e) => setNewDraft({ ...newDraft, unit: e.target.value })}
+            maxLength={40}
+          />
         </label>
-        <button className="admin-action">{t('admin.specs.action.add')}</button>
-      </form>
+        <button
+          type="button"
+          className="admin-action"
+          onClick={() => void add()}
+          disabled={adding || !newDraft.label.trim() || !newDraft.value.trim()}
+        >
+          {adding ? t('admin.actions.saving') : t('admin.specs.action.add')}
+        </button>
+      </div>
+      
       {error && (
         <p className="form-error" role="alert">
           {error}

@@ -220,13 +220,13 @@ export default async function HomePage() {
           <div className="grid">
             {solutions.map((item, index) => (
               <Reveal key={item.id} delay={index * 0.1} hover>
-                <article className="record-card">
+                <Link href={'/solutions/' + item.slug} className="record-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', height: '100%' }}>
                   <div>
                     <h3>{item.name}</h3>
                     {item.summary && <p>{item.summary}</p>}
                   </div>
-                  <Link href={'/solutions/' + item.slug}>{t('cta.discover')}</Link>
-                </article>
+                  <span style={{ marginTop: 'auto', paddingTop: '1rem', color: 'var(--brand-primary)', fontWeight: 600 }}>{t('cta.discover')}</span>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -259,7 +259,7 @@ export default async function HomePage() {
                 : `/products/${item.slug}`;
               return (
                 <Reveal key={item.id} delay={index * 0.1} hover>
-                  <article className="record-card">
+                  <Link href={href} className="record-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', height: '100%' }}>
                     <div>
                       {image && (
                         <img
@@ -277,8 +277,8 @@ export default async function HomePage() {
                       <h3>{item.name}</h3>
                       {item.summary && <p>{item.summary}</p>}
                     </div>
-                    <Link href={href}>{t('cta.viewProduct')}</Link>
-                  </article>
+                    <span style={{ marginTop: 'auto', paddingTop: '1rem', color: 'var(--brand-primary)', fontWeight: 600 }}>{t('cta.viewProduct')}</span>
+                  </Link>
                 </Reveal>
               );
             })}
@@ -309,7 +309,7 @@ export default async function HomePage() {
               const image = item.media.find((m) => m.kind === 'IMAGE');
               return (
                 <Reveal key={item.id} delay={index * 0.1} hover>
-                  <article className="record-card">
+                  <Link href={'/projects/' + item.slug} className="record-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', height: '100%' }}>
                     <div>
                       {image && (
                         <img
@@ -327,10 +327,10 @@ export default async function HomePage() {
                       <h3>{item.title}</h3>
                       {item.category && <p>{item.category}</p>}
                     </div>
-                    <Link href={'/projects/' + item.slug}>
+                    <span style={{ marginTop: 'auto', paddingTop: '1rem', color: 'var(--brand-primary)', fontWeight: 600 }}>
                       {t('cta.viewProject')}
-                    </Link>
-                  </article>
+                    </span>
+                  </Link>
                 </Reveal>
               );
             })}

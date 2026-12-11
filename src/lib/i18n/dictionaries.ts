@@ -446,6 +446,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     'admin.sc.type.both': 'Both',
 
     // ---- ADMIN PRODUCTS ----
+        'admin.prod.form.datasheetUpload': 'Upload PDF',
+    'admin.prod.form.datasheetUploading': 'Uploading...',
     'admin.prod.eyebrow': 'Catalog',
     'admin.prod.title': 'Products',
     'admin.prod.intro': 'Create verified products as drafts, then publish when their details are approved.',
@@ -2124,6 +2126,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     'aria.pagination.audit': '审计日志分页',
 
     // ---- ADMIN MEDIA LIBRARY ----
+        'admin.prod.form.datasheetUpload': '上传 PDF',
+    'admin.prod.form.datasheetUploading': '上传中...',
         'mediaPreview.close': '关闭预览',
     'mediaPreview.prev': '上一个文件',
     'mediaPreview.next': '下一个文件',
@@ -2713,6 +2717,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     'master.messages.subtitle': 'La messagerie directe et les notifications par admin arriveront plus tard.',
 
     // ---- ADMIN SERVICE CENTRES ----
+        'admin.prod.form.datasheetUpload': 'Téléverser un PDF',
+    'admin.prod.form.datasheetUploading': 'Téléversement...',
     'admin.sc.eyebrow': 'Lura Chain Store',
         'admin.categories.eyebrow': 'Catalogue',
     'admin.categories.title': 'Catégories de produits',
