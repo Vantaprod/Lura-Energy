@@ -11052,3 +11052,31 @@ select option:hover {
     grid-template-columns: repeat(3, 1fr); /* 3 columns on large desktop */
   }
 }
+
+/* --- FIX CONTAINER WIDTHS AND SPACING --- */
+.pdp-features, 
+.pdp-specs {
+  max-width: 1300px; /* Constrains the width so it never hits the screen edges */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem; /* Adds breathing room on the sides */
+  padding-right: 2rem;
+}
+
+/* Revert Key Features to the fuller auto-fit grid */
+.features-grid {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Creates 3-4 columns depending on screen size */
+  gap: 1.5rem;
+}
+
+/* Ensure the Technical Specs grid matches the same width */
+.specs-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
