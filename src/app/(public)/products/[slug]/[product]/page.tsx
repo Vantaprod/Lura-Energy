@@ -23,6 +23,7 @@ export default async function ProductDetailPage({
 
   if (!product) notFound();
 
+  // Prioritize heroImageUrl, but fall back to gallery image
   const heroImage = product.heroImageUrl || product.media?.find((m) => m.kind === 'IMAGE')?.url;
 
   const groupedSpecs = product.specifications.reduce((acc, spec) => {
@@ -36,7 +37,14 @@ export default async function ProductDetailPage({
     <main className="pdp">
       {/* HERO SECTION */}
       <section className="pdp-hero">
-        <div className="pdp-hero__bg" style={{ backgroundImage: heroImage ? `url(${heroImage})` : undefined }} />
+        <div 
+          className="pdp-hero__bg" 
+          style={{ 
+            backgroundImage: heroImage ? `url(${heroImage})` : undefined,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }} 
+        />
         <div className="pdp-hero__overlay" />
         <div className="pdp-hero__inner">
           <div className="pdp-hero__crumbs">
@@ -94,7 +102,7 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
-      {/* SPECIFICATIONS - Masonry Grid Layout */}
+      {/* SPECIFICATIONS */}
       {product.specifications.length > 0 && (
         <section className="pdp-specs">
           <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '2rem' }}>Technical Specifications</h3>
@@ -158,23 +166,44 @@ export default async function ProductDetailPage({
         </section>
       )}
 
-      {/* FEATURE BANNERS - Now after specs, with visible alt text */}
+      {/* FEATURE BANNERS - Full Width with Text Underneath */}
       {Array.isArray(product.featureBanners) && product.featureBanners.length > 0 && (
-        <section className="pdp-banners" style={{ marginTop: '4rem', marginBottom: '4rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        <section className="pdp-banners" style={{ marginTop: '5rem', marginBottom: '5rem', display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {(product.featureBanners as { url: string; alt: string }[]).map((banner, i) => (
-            <figure key={i} style={{ margin: 0, textAlign: 'center' }}>
+            <div key={i} style={{ width: '100%' }}>
               <img
                 src={banner.url}
                 alt={banner.alt || product.name}
-                style={{ width: '100%', borderRadius: '8px', objectFit: 'cover', border: '1px solid #E2E8F0' }}
+                style={{ width: '100%', display: 'block', objectFit: 'cover' }}
                 loading="lazy"
               />
               {banner.alt && (
-                <figcaption style={{ marginTop: '0.75rem', fontSize: '0.95rem', color: '#64748B', fontStyle: 'italic' }}>
-                  {banner.alt}
-                </figcaption>
+                <div style={{ 
+                  maxWidth: '1000px', 
+                  margin: '2.5rem auto 0', 
+                  padding: '0 2rem',
+                  textAlign: 'left' 
+                }}>
+                  <h3 style={{ 
+                    fontSize: '2rem', 
+                    fontWeight: 800, 
+                    color: '#0A1550', 
+                    marginBottom: '1rem',
+                    lineHeight: 1.3
+                  }}>
+                    {banner.alt.includes('.') ? banner.alt.split('.')[0] + '.' : 'Product Highlight'}
+                  </h3>
+                  <p style={{ 
+                    fontSize: '1.1rem', 
+                    color: '#4A5568', 
+                    lineHeight: 1.8, 
+                    fontStyle: 'normal' 
+                  }}>
+                    {banner.alt}
+                  </p>
+                </div>
               )}
-            </figure>
+            </div>
           ))}
         </section>
       )}
