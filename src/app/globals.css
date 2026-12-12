@@ -11116,3 +11116,37 @@ select option:hover {
   transform: translateX(4px);
   color: #0A1550;
 }
+
+/* --- PRODUCT CARD HOVER & ANIMATION EFFECTS --- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid #E4E7EC;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(10, 21, 80, 0.08);
+  border-color: #1428A0; /* Brand blue highlight */
+}
+
+.product-card-image {
+  height: 240px;
+  background-color: #F7F8FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.05); /* Slight zoom on the image inside */
+}

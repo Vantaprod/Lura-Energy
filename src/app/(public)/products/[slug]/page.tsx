@@ -53,26 +53,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
               <Link 
                 key={product.id} 
                 href={`/products/${category.slug}/${product.slug}`} 
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  background: '#FFFFFF',
-                  border: '1px solid #E4E7EC',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  textDecoration: 'none',
-                  color: 'inherit',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                }}
+                className="product-card animate-slide-up"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div style={{ 
-                  height: '240px', 
-                  backgroundColor: '#F7F8FA', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  padding: '1.5rem'
-                }}>
+                <div className="product-card-image">
                   {image ? (
                     <img 
                       src={image} 
