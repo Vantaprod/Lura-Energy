@@ -63,14 +63,17 @@ export async function PATCH(
   const { id } = await params;
   try {
     const { featureBanners, ...rest } = parsed.data;
+    
+    // Explicitly type the payload so TypeScript stops complaining about categoryId
+    const updateData: Prisma.ProductUncheckedUpdateInput = { ...rest };
+    
+    if (featureBanners !== undefined) {
+      updateData.featureBanners = featureBanners === null ? Prisma.JsonNull : featureBanners;
+    }
+
     const product = await prisma.product.update({
       where: { id },
-      data: {
-        ...rest,
-        ...(featureBanners !== undefined && {
-          featureBanners: featureBanners === null ? Prisma.JsonNull : featureBanners,
-        }),
-      },
+      data: updateData,
     });
     await prisma.auditLog.create({
       data: {
