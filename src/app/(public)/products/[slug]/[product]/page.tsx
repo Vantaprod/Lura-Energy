@@ -169,7 +169,7 @@ export default async function ProductDetailPage({
       {/* FEATURE BANNERS - Full Width with Text Underneath */}
       {Array.isArray(product.featureBanners) && product.featureBanners.length > 0 && (
         <section className="pdp-banners" style={{ marginTop: '5rem', marginBottom: '5rem', display: 'flex', flexDirection: 'column', gap: '5rem' }}>
-          {(product.featureBanners as { url: string; alt: string }[]).map((banner, i) => (
+          {(product.featureBanners as { url: string; title: string; alt: string }[]).map((banner, i) => (
             <div key={i} style={{ width: '100%' }}>
               <img
                 src={banner.url}

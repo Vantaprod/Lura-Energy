@@ -212,7 +212,7 @@ export function ProductsManager() {
   async function uploadBanner(file: File) {
     setBannerUploading(true);
     const url = await uploadFile(file, 'products-banners');
-    if (url) setFeatureBanners((b) => [...b, { url, alt: '' }]);
+    if (url) setFeatureBanners((b) => [...b, { url, title: '', alt: '' }]);
     setBannerUploading(false);
     if (bannerFileRef.current) bannerFileRef.current.value = '';
   }
