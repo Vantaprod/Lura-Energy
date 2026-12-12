@@ -104,22 +104,15 @@ export default async function ProductDetailPage({
 
       {/* KEY FEATURES */}
       {Array.isArray(product.keyFeatures) && product.keyFeatures.length > 0 && (
-        <section className="pdp-features" style={{ marginTop: '4rem', marginBottom: '2rem' }}>
+        <section className="pdp-features" style={{ marginTop: '4rem', marginBottom: '3rem' }}>
           <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '1.5rem' }}>Key Features</h3>
-          <ul style={{ 
-            listStyleType: 'none', 
-            padding: 0, 
-            margin: 0, 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
-            gap: '1.2rem' 
-          }}>
+          <ul className="features-grid">
             {(product.keyFeatures as string[]).map((feature, i) => (
-              <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '1.05rem', color: '#4A5568' }}>
+              <li key={i} className="feature-item">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58220" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span>{feature}</span>
+                <span>{feature.replace(/^-\s*/, '')}</span>
               </li>
             ))}
           </ul>
@@ -131,12 +124,7 @@ export default async function ProductDetailPage({
         <section className="pdp-specs">
           <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '2rem' }}>Technical Specifications</h3>
           
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-            gap: '2rem',
-            alignItems: 'start' 
-          }}>
+          <div className="specs-masonry-grid">
             {Object.entries(groupedSpecs).map(([group, specs]) => (
               <div key={group} style={{ 
                 backgroundColor: '#ffffff', 

@@ -11006,3 +11006,49 @@ select option:hover {
     line-height: 1.8;
   }
 }
+
+/* --- CLEAN KEY FEATURES GRID --- */
+.features-grid {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr; /* 1 column on mobile */
+  gap: 1.2rem;
+}
+
+@media (min-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 columns on desktop */
+    gap: 1.5rem 2rem;
+  }
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1.05rem;
+  color: #4A5568;
+  line-height: 1.5;
+}
+
+/* --- CLEAN SPECIFICATIONS GRID --- */
+.specs-masonry-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .specs-masonry-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+  }
+}
+
+@media (min-width: 1024px) {
+  .specs-masonry-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on large desktop */
+  }
+}
