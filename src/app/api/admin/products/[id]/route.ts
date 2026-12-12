@@ -62,9 +62,15 @@ export async function PATCH(
   }
   const { id } = await params;
   try {
+    const { featureBanners, ...rest } = parsed.data;
     const product = await prisma.product.update({
       where: { id },
-      data: parsed.data as Prisma.ProductUncheckedUpdateInput,
+      data: {
+        ...rest,
+        ...(featureBanners !== undefined && {
+          featureBanners: featureBanners === null ? Prisma.JsonNull : featureBanners,
+        }),
+      },
     });
     await prisma.auditLog.create({
       data: {
