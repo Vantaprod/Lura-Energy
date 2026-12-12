@@ -67,13 +67,13 @@ export async function PATCH(
     const updateData: Prisma.ProductUncheckedUpdateInput = { ...rest };
     
     if (featureBanners !== undefined) {
-      updateData.featureBanners = featureBanners === null ? Prisma.JsonNull : featureBanners;
+      updateData.featureBanners = featureBanners === null ? Prisma.JsonNull : (featureBanners as Prisma.InputJsonValue);
     }
     if (keyFeatures !== undefined) {
-      updateData.keyFeatures = keyFeatures === null ? Prisma.JsonNull : keyFeatures;
+      updateData.keyFeatures = keyFeatures === null ? Prisma.JsonNull : (keyFeatures as Prisma.InputJsonValue);
     }
     if (translations !== undefined) {
-      updateData.translations = translations === null ? Prisma.JsonNull : translations;
+      updateData.translations = translations === null ? Prisma.JsonNull : (translations as Prisma.InputJsonValue);
     }
 
     const product = await prisma.product.update({
