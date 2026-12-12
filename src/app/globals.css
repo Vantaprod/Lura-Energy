@@ -11054,29 +11054,44 @@ select option:hover {
 }
 
 /* --- FIX CONTAINER WIDTHS AND SPACING --- */
+/* Removed max-width and margin auto to align with the rest of the page */
 .pdp-features, 
 .pdp-specs {
-  max-width: 1300px; /* Constrains the width so it never hits the screen edges */
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 2rem; /* Adds breathing room on the sides */
-  padding-right: 2rem;
+  padding-left: 1rem; 
+  padding-right: 1rem;
 }
 
-/* Revert Key Features to the fuller auto-fit grid */
 .features-grid {
   list-style-type: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Creates 3-4 columns depending on screen size */
+  /* This ensures a clean 2, 3, or 4 column layout depending on screen size */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
   gap: 1.5rem;
 }
 
-/* Ensure the Technical Specs grid matches the same width */
+/* Masonry layout for specs to prevent vertical gaps */
 .specs-masonry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  align-items: start;
+  column-count: 1; /* Mobile */
+  column-gap: 1.5rem;
+}
+
+.spec-card {
+  break-inside: avoid; /* Prevents tables from splitting across columns */
+  margin-bottom: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .specs-masonry-grid { column-count: 2; } /* Tablet */
+}
+
+@media (min-width: 1024px) {
+  .specs-masonry-grid { column-count: 3; } /* Desktop */
 }

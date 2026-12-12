@@ -126,12 +126,7 @@ export default async function ProductDetailPage({
           
           <div className="specs-masonry-grid">
             {Object.entries(groupedSpecs).map(([group, specs]) => (
-              <div key={group} style={{ 
-                backgroundColor: '#ffffff', 
-                borderRadius: '8px', 
-                border: '1px solid #E2E8F0',
-                overflow: 'hidden'
-              }}>
+              <div key={group} className="spec-card">
                 {group !== 'General' && (
                   <div style={{ 
                     backgroundColor: '#F8FAFC', 
