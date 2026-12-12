@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           gap: '2rem',
           marginTop: '2rem'
         }}>
-          {category.products.map((product) => {
+          {category.products.map((product, index) => {
             const image = product.media?.find((m) => m.kind === 'IMAGE')?.url || product.heroImageUrl;
             
             return (
