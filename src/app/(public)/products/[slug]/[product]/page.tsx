@@ -178,31 +178,11 @@ export default async function ProductDetailPage({
                 loading="lazy"
               />
               {(banner.title || banner.alt) && (
-                <div style={{ 
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(250px, 1fr) 2fr', // Left 1/3, Right 2/3
-                  gap: '2rem',
-                  maxWidth: '1200px', 
-                  margin: '3rem auto 0', 
-                  padding: '0 2rem',
-                  textAlign: 'left' 
-                }}>
-                  <h3 style={{ 
-                    fontSize: '1.8rem', 
-                    fontWeight: 800, 
-                    color: '#0A1550', 
-                    margin: 0,
-                    lineHeight: 1.3
-                  }}>
+                <div className="banner-text-layout">
+                  <h3 className="banner-title">
                     {banner.title || 'Product Highlight'}
                   </h3>
-                  <p style={{ 
-                    fontSize: '1.1rem', 
-                    color: '#4A5568', 
-                    lineHeight: 1.8, 
-                    margin: 0,
-                    fontStyle: 'normal' 
-                  }}>
+                  <p className="banner-desc">
                     {banner.alt}
                   </p>
                 </div>

@@ -12,7 +12,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     include: {
       products: {
         where: { published: true },
-        include: { media: true },
+        include: { 
+          media: { orderBy: { sortOrder: 'asc' } } 
+        },
         orderBy: { sortOrder: 'asc' }
       }
     }
