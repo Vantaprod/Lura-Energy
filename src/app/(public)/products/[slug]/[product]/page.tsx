@@ -102,6 +102,30 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
+      {/* KEY FEATURES */}
+      {Array.isArray(product.keyFeatures) && product.keyFeatures.length > 0 && (
+        <section className="pdp-features" style={{ marginTop: '4rem', marginBottom: '2rem' }}>
+          <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '1.5rem' }}>Key Features</h3>
+          <ul style={{ 
+            listStyleType: 'none', 
+            padding: 0, 
+            margin: 0, 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
+            gap: '1.2rem' 
+          }}>
+            {(product.keyFeatures as string[]).map((feature, i) => (
+              <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '1.05rem', color: '#4A5568' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58220" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* SPECIFICATIONS */}
       {product.specifications.length > 0 && (
         <section className="pdp-specs">
