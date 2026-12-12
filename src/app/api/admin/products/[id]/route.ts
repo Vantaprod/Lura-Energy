@@ -8,7 +8,7 @@ import { sameOrigin } from '@/lib/security/origin';
 
 const featureBanner = z.object({
   url: z.string().min(1).max(2000),
-  alt: z.string().max(300).default(''),
+  alt: z.string().max(10000).default(''),
 });
 
 const schema = z.object({
