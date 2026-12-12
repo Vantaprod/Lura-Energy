@@ -177,26 +177,30 @@ export default async function ProductDetailPage({
                 style={{ width: '100%', display: 'block', objectFit: 'cover' }}
                 loading="lazy"
               />
-              {banner.alt && (
+              {(banner.title || banner.alt) && (
                 <div style={{ 
-                  maxWidth: '1000px', 
-                  margin: '2.5rem auto 0', 
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(250px, 1fr) 2fr', // Left 1/3, Right 2/3
+                  gap: '2rem',
+                  maxWidth: '1200px', 
+                  margin: '3rem auto 0', 
                   padding: '0 2rem',
                   textAlign: 'left' 
                 }}>
                   <h3 style={{ 
-                    fontSize: '2rem', 
+                    fontSize: '1.8rem', 
                     fontWeight: 800, 
                     color: '#0A1550', 
-                    marginBottom: '1rem',
+                    margin: 0,
                     lineHeight: 1.3
                   }}>
-                    {banner.alt.includes('.') ? banner.alt.split('.')[0] + '.' : 'Product Highlight'}
+                    {banner.title || 'Product Highlight'}
                   </h3>
                   <p style={{ 
                     fontSize: '1.1rem', 
                     color: '#4A5568', 
                     lineHeight: 1.8, 
+                    margin: 0,
                     fontStyle: 'normal' 
                   }}>
                     {banner.alt}

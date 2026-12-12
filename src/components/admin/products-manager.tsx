@@ -9,7 +9,7 @@ import { HeroImageDropzone } from '@/components/admin/hero-image-dropzone';
 import { TranslationsEditor } from '@/components/admin/translations-editor';
 
 type Specification = { id: string; label: string; value: string; unit: string | null; group: string | null };
-type FeatureBanner = { url: string; alt: string };
+type FeatureBanner = { url: string; title: string; alt: string };
 type Product = {
   id: string;
   name: string;
@@ -239,6 +239,12 @@ export function ProductsManager() {
       [next[i], next[target]] = [next[target], next[i]];
       return next;
     });
+  }
+
+  function updateBannerTitle(i: number, title: string) {
+    setFeatureBanners((b) =>
+      b.map((item, idx) => (idx === i ? { ...item, title } : item)),
+    );
   }
 
   function updateBannerAlt(i: number, alt: string) {
@@ -808,9 +814,17 @@ export function ProductsManager() {
                       />
                       <input
                         type="text"
+                        className="banner-item__title"
+                        value={banner.title || ''}
+                        placeholder="Subtitle / Heading"
+                        onChange={(e) => updateBannerTitle(i, e.target.value)}
+                        style={{ marginBottom: '8px', fontWeight: 'bold' }}
+                      />
+                      <input
+                        type="text"
                         className="banner-item__alt"
                         value={banner.alt}
-                        placeholder={t('admin.prod.form.bannerAlt')}
+                        placeholder="Details / Paragraph"
                         onChange={(e) => updateBannerAlt(i, e.target.value)}
                       />
                     </div>
