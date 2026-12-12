@@ -10945,3 +10945,17 @@ select option:hover {
   animation: slideUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   opacity: 0; /* Start hidden */
 }
+
+/* Make the active Master Admin tab distinct */
+.login-tab.is-active[aria-selected="true"]:last-child {
+  color: #F58220; /* Brand Orange */
+  border: 1px solid #F58220;
+  background-color: #FFF9F0;
+}
+
+/* Ensure the Admin tab active state stays blue */
+.login-tab.is-active[aria-selected="true"]:first-child {
+  color: #1428A0; /* Brand Blue */
+  border: 1px solid #DDE2EB;
+  background-color: #FFFFFF;
+}
