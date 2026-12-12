@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db/prisma';
 import { ProductGallery } from '@/components/public/product-gallery';
+import { Reveal } from '@/components/ui/reveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -125,8 +126,9 @@ export default async function ProductDetailPage({
           <h3 className="pdp-specs__title" style={{ fontSize: '1.8rem', marginBottom: '2rem' }}>Technical Specifications</h3>
           
           <div className="specs-masonry-grid">
-            {Object.entries(groupedSpecs).map(([group, specs]) => (
-              <div key={group} className="spec-card">
+            {Object.entries(groupedSpecs).map(([group, specs], index) => (
+              <Reveal key={group} delay={index * 0.1}>
+                <div className="spec-card">
                 {group !== 'General' && (
                   <div style={{ 
                     backgroundColor: '#F8FAFC', 
@@ -166,8 +168,9 @@ export default async function ProductDetailPage({
                       </tr>
                     ))}
                   </tbody>
-                </table>
-              </div>
+                  </table>
+                </div>
+              </Reveal>
             ))}
           </div>
         </section>

@@ -11095,3 +11095,24 @@ select option:hover {
 @media (min-width: 1024px) {
   .specs-masonry-grid { column-count: 3; } /* Desktop */
 }
+
+/* --- SPEC CARD HOVER & MOVEMENT EFFECTS --- */
+.spec-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+  will-change: transform;
+}
+
+.spec-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(10, 21, 80, 0.08);
+  border-color: #1428A0 !important; /* Brand blue border on hover */
+}
+
+/* Optional: Add a subtle hover to the Key Features list items */
+.feature-item {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.feature-item:hover {
+  transform: translateX(4px);
+  color: #0A1550;
+}
